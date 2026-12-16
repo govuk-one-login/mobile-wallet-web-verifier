@@ -1,0 +1,29 @@
+{
+  "name": "mobile-wallet-web-verifier",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Library for verifying mdoc presentations over the W3C Digital Credentials API (org-iso-mdoc, ISO 18013-7 Annex C)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest --run",
+    "example": "npm run build && node examples/server.mjs"
+  },
+  "devDependencies": {
+    "@peculiar/x509": "3.1.0",
+    "@types/node": "22.20.7",
+    "reflect-metadata": "0.2.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@hpke/core": "1.10.1",
+    "cborg": "7.0.0"
+  }
+}

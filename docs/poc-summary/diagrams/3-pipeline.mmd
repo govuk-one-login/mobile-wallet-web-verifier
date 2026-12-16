@@ -1,0 +1,20 @@
+flowchart TD
+  IN["Decrypted DeviceResponse bytes<br/>Addressed to us, but NOT yet trusted"]
+  subgraph V["Step 7: any failed check rejects the whole response with a typed error code"]
+    direction TB
+    C1["1. Parse and status check<br/>status 0, at least one document, strict CBOR"]:::real
+    C2["2. DS certificate chain<br/>issued directly by a trusted IACA, dates,<br/>CA flag, country and state"]:::real
+    C3["3. IssuerAuth signature<br/>COSE_Sign1 over the MSO"]:::real
+    C4["4. MSO checks<br/>docType matches, validity dates"]:::real
+    C5["5. Element digests<br/>each returned element hashes to the MSO"]:::real
+    C6["6. DeviceAuth signature<br/>over DeviceAuthentication with our SessionTranscript"]:::real
+  end
+  P8["Step 8: policy<br/>request satisfaction (live), mDL data model rules (synthetic data only)"]:::partial
+  OUT["Verified result returned to the page"]:::real
+
+  IN --> V
+  C1 --> C2 --> C3 --> C4 --> C5 --> C6
+  V --> P8 --> OUT
+
+  classDef real fill:#d4edda,stroke:#28a745,color:#111
+  classDef partial fill:#d6e4f5,stroke:#2e5597,color:#111

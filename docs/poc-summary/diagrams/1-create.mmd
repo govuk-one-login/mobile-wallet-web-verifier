@@ -1,0 +1,20 @@
+sequenceDiagram
+  autonumber
+  participant P as Verifier page
+  participant B as Backend<br/>(library)
+  participant S as Transaction<br/>store
+  participant D as Browser<br/>(DC API)
+  participant W as Wallet
+
+  P->>B: POST /transactions
+  Note over B: Build DeviceRequest (step 3).<br/>Invalid request rejected<br/>before anything is stored
+  Note over B: Step 1: nonce, P-256 key pair,<br/>id, 5 minute expiry
+  Note over B: Step 2: build EncryptionInfo
+  B->>S: save full transaction
+  Note over S: includes the<br/>private key
+  B-->>P: id, deviceRequest,<br/>encryptionInfo
+  Note over P: Page keeps the id.<br/>Only the two strings<br/>go to the wallet
+  P->>D: credentials.get(org-iso-mdoc,<br/>deviceRequest, encryptionInfo)
+  Note over D: Step 4: needs a user click
+  D->>W: request + origin<br/>(origin from the browser)
+  Note over W: User consents and<br/>chooses what to share

@@ -1,0 +1,3 @@
+node_modules/
+# rendered from diagrams/*.mmd by the build
+diagrams/*.png

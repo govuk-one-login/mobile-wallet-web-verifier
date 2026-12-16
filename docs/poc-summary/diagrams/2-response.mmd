@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  participant W as Wallet
+  participant D as Browser<br/>(DC API)
+  participant P as Verifier page
+  participant B as Backend<br/>(library)
+  participant S as Transaction<br/>store
+
+  Note over W: Builds transcript from<br/>EncryptionInfo + origin.<br/>Encrypts response (HPKE)
+  W-->>D: encrypted response
+  D-->>P: DigitalCredential
+  P->>B: POST /transactions/:id/response
+  B->>S: consume(id)
+  Note over S: Single use,<br/>expiry checked
+  Note over B: Step 6: rebuild transcript from<br/>STORED values. Nothing is<br/>taken from the page
+  Note over B: Step 5: HPKE decrypt<br/>with the stored private key
+  Note over B: Step 7: verify the response<br/>(certificates, signatures,<br/>digests, device signature)
+  Note over B: Step 8: policy checks<br/>(what was asked for)
+  B-->>P: verified result, or the<br/>failing check's code

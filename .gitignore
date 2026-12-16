@@ -4,3 +4,7 @@
 .vscode/
 RFC/*
 context/*
+
+node_modules/
+dist/
+captures/

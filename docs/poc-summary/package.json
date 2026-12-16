@@ -1,0 +1,15 @@
+{
+  "name": "poc-summary-docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Generates docs/poc-summary-v2.docx. Separate from the library: nothing here is shipped or imported by it.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "docx": "9.17.0",
+    "mermaid": "12.4.1",
+    "puppeteer-core": "26.2.0"
+  }
+}
